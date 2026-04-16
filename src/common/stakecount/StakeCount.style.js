@@ -41,32 +41,33 @@ margin-bottom: 20px;
         }
         .max_button {
             width: 60px;
-            padding-top: 9px;
-            padding-bottom: 9px;
+            height: 39px;
             background-color: #BA3505;
             border: 1px solid #FE9C01;
             border-radius: 30px;
             font-weight: bold;
             color: white;
             cursor: pointer;
+            box-sizing: border-box;
         }
 
         .count_input {
             width: 17%;
             margin-right: 1%;
-            height: 15px;
-            padding: 10px;
+            height: 39px;
+            padding: 0 10px;
             border: 2px solid #fff;
             border-radius: 5px;
             outline: none;
             font-size: 16px;
+            color: #000;
             transition: border-color 0.3s ease;
+            box-sizing: border-box;
         }
 
         .count_input:focus {
             border-color: #000;
         }
-
     }
 `;
 

@@ -25,6 +25,7 @@ import {
 } from "wagmi";
 import { ethers } from "ethers";
 import { toast } from "react-toastify";
+import { useConnectModal } from '@rainbow-me/rainbowkit';
 const TabTable = ({
     userActiveStakes,
     userClaimableStakes,
@@ -101,7 +102,7 @@ const StakeContent = () => {
     const [getUserEndedStakes, setGetUserEndedStakes] = useState([]);
 
     const { isConnected, address } = useAccount();
-
+    const { openConnectModal } = useConnectModal();
     const heliosContractObj = {
         address: HeliosAddress,
         abi: heliosContract.abi,
@@ -376,9 +377,7 @@ const StakeContent = () => {
                                             onChangeHandler={onChangeHandler}
                                             type="stakePower"
                                             active="1"
-                                            max={
-                                                userBalance ? `${ethers.utils.formatEther(userBalance)}` : 0
-                                            }
+                                            max="250"
                                             min="0"
                                             tooltip={
                                                 tooltipText.stake[0].leftbox.find(
@@ -418,12 +417,16 @@ const StakeContent = () => {
                                         <div className="create_miner_btn">
                                             <button
                                                 disabled={
-                                                    !(isConnected && !(stakeLoading || approveLoading || isConfirmed))
+                                                    isConnected && (stakeLoading || approveLoading || isConfirmed)
                                                 }
                                                 onClick={() => {
-                                                    stakeAmplifier && stakeAmplifier > 0
-                                                        ? aproveAndWrite()
-                                                        : stakeWrite({ from: address });
+                                                    if (!isConnected) {
+                                                        if (openConnectModal) openConnectModal();
+                                                    } else {
+                                                        stakeAmplifier && stakeAmplifier > 0
+                                                            ? aproveAndWrite()
+                                                            : stakeWrite({ from: address });
+                                                    }
                                                 }}
                                             >
                                                 {isConnected ? "Start Stake" : "Connect To Start Stake"}
